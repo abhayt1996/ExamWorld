@@ -91,6 +91,15 @@ def root():
 
 @app.api_route("/api/health", methods=["GET", "HEAD"], tags=["Health"])
 def health_check(db: Session = Depends(get_db)):
+    """Verifies MySQL database connection health."""
+    try:
+        db.execute(func.now())
+        return {"status": "healthy", "database": "connected"}
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Database connection error: {str(exc)}"
+        )
 
 
 @app.get("/api/health", tags=["Health"])
