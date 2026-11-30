@@ -78,7 +78,7 @@ app.add_middleware(
 # ----------------------------------------------------
 # 1. HEALTH CHECK & ROOT
 # ----------------------------------------------------
-@app.get("/", tags=["Health"])
+@app.api_route("/", methods=["GET", "HEAD"], tags=["Health"])
 def root():
     return {
         "platform": "Exam WORLD",
@@ -87,6 +87,10 @@ def root():
         "auth": "Username / Password",
         "docs": "/docs"
     }
+
+
+@app.api_route("/api/health", methods=["GET", "HEAD"], tags=["Health"])
+def health_check(db: Session = Depends(get_db)):
 
 
 @app.get("/api/health", tags=["Health"])
